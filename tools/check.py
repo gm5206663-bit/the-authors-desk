@@ -37,6 +37,15 @@ def check(root=ROOT):
             count = int(word) if word.isdigit() else NUMBERS.index(word)
             if count != len(repos):
                 errors.append(f'{relative}: {match.group(0)} disagrees with {len(repos)} map entries')
+    # The marked website directory must cover the map, not merely quote its count.
+    site = (root / 'docs/index.html').read_text(encoding='utf-8')
+    directory = re.search(r'<!-- repository-directory -->(.*?)<!-- /repository-directory -->', site, re.S)
+    if directory is None:
+        errors.append('docs/index.html: marked repository directory is missing')
+    else:
+        linked = re.findall(r'href="https://github\.com/gm5206663-bit/([A-Za-z0-9_.-]+)/?"', directory.group(1))
+        if set(linked) != set(repos) or len(linked) != len(set(linked)):
+            errors.append('docs/index.html: directory must link every map entry exactly once')
     for relative in ('README.md', 'docs/index.html', 'reports/README.md'):
         path = root / relative
         text = path.read_text(encoding='utf-8')

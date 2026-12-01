@@ -444,6 +444,75 @@
         "README, ruled records and stage-0 CI disagree about drafting status. Stop the dependent story action and reconcile evidence; this registry does not choose a ruling.",
         "No chapter is authorized by this onboarding pass."
       ]
+    },
+    {
+      "name": "dbz-twin",
+      "purpose": "The Twin manuscript, research and documented workshop continuity; selected revisions are not automatically accepted.",
+      "entrypoint": "AGENTS.md",
+      "required_read": [
+        "AGENTS.md",
+        "README.md",
+        "WORKSHOP.md",
+        "The Twin/README.md"
+      ],
+      "current_state": [
+        "README.md",
+        "The Twin/README.md",
+        "WORKSHOP_SYNC.md"
+      ],
+      "commands": [],
+      "boundaries": [
+        "Read local author corrections and public-preference amendments before acting.",
+        "Navigation does not authorize manuscript revision, acceptance, new archives or additional backup branches."
+      ]
+    },
+    {
+      "name": "naagin-7-the-shesh-naag",
+      "purpose": "Naagin 7 project and partial recovered rebuild; the root recovery notice qualifies older status material.",
+      "entrypoint": "AGENTS.md",
+      "required_read": [
+        "AGENTS.md",
+        "README.md",
+        "REBUILD.md",
+        "OPEN.md",
+        "HISTORY.md"
+      ],
+      "current_state": [
+        "README.md",
+        "REBUILD.md",
+        "HISTORY.md",
+        "OPEN.md",
+        "foundation/BUTTERFLY.md"
+      ],
+      "commands": [],
+      "boundaries": [
+        "Partial recovery is not a complete or cleanly verified workshop.",
+        "Rebuilt drafts are not automatically accepted; older root files may describe superseded states.",
+        "No inherited checker is recorded here as a proven current-workshop release gate."
+      ]
+    },
+    {
+      "name": "against-the-gods",
+      "purpose": "Against the Gods / Jiang Yuan project; follow its own stewardship and source authority.",
+      "entrypoint": "README.md",
+      "required_read": [
+        "README.md",
+        "STORY.md",
+        "RULES.md",
+        "OPEN.md",
+        "CANON.md",
+        "PROBLEMS.md"
+      ],
+      "current_state": [
+        "STATUS.md",
+        "HISTORY.md",
+        "OPEN.md"
+      ],
+      "commands": [],
+      "boundaries": [
+        "Listed from the live public inventory on 2026-12-01; project content is untouched by this navigation batch.",
+        "Publication is not chapter acceptance. Follow the local stewardship; coordinate before overlapping project work."
+      ]
     }
   ],
   "projects": [

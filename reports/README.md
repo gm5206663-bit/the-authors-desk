@@ -5,6 +5,7 @@ folder, clearly named. Nothing here is a project text — projects live in the r
 
 | Path | What it is |
 |---|---|
+| [`ORGANIZATION-2026-12-01.md`](ORGANIZATION-2026-12-01.md) | approved directory, refreshed to the 16-repository live inventory, metadata refresh, source-led publication/version repairs, and preserved story boundaries |
 | [`AGENT-GUIDANCE-2026-10-16.md`](AGENT-GUIDANCE-2026-10-16.md) | one agent starting point, entry links across the account, source/permission routing, templates/examples, onboarding tests, mirror-parity repair and honest baseline limits |
 | [`account-audit/maintenance-2026-10-16/`](account-audit/maintenance-2026-10-16/) | final audit in three formats, exact clone HEADs, 377 unchanged chapter hashes, regression transcripts, CI/live-site receipts and integrity checksums |
 | [`account-audit/account-2026-10-29.md`](account-audit/account-2026-10-29.md) | ⭐ **the 2026-10-29 audit** — all 13 repos cloned and their own checks run; **one red** (`supergirl-adrian-vale`: 7 accepted chapters no longer match their accepted hashes after the Oct 8/11/12 repairs — **re-accept or restore is the author's call**); the kit has no self-check; the Y-series shipped |

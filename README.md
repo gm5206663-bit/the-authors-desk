@@ -2,7 +2,7 @@
 
 **For agents:** [local entry](AGENTS.md) · [account starting page](https://github.com/gm5206663-bit/the-authors-desk/blob/main/agents/START-HERE.md).
 
-The control room for the whole account — **thirteen repositories, one read**. This is the
+The control room for the whole account — **16 repositories, one read** (public inventory checked 2026-12-01). This is the
 home of the **desk** (the author's decisions), the **register** (measured books and
 chapter-bearing trees), the **records** (dated operational evidence), and the shared
 **agent guide** (safe entry, task routing and handoffs).
@@ -26,6 +26,8 @@ the reading site in [`soul-library`](https://github.com/gm5206663-bit/soul-libra
 | `NOTICE.md` | The fan-work disclaimer. |
 
 ## Current maintenance
+
+The [2026-12-01 organization receipt](reports/ORGANIZATION-2026-12-01.md) records the updated account directory, metadata and navigation checks. Story decisions and acceptance remain unchanged.
 
 The [2026-10-16 maintenance receipt](reports/MAINTENANCE-2026-10-16.md) records
 the fresh account audit, complete-scope sweep hardening, front-door drift fix,

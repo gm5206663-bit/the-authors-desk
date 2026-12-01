@@ -80,8 +80,8 @@ def validate_registry(data, names):
         for key in ('purpose', 'entrypoint', 'required_read', 'current_state', 'commands', 'boundaries'):
             if key not in row:
                 errors.append(f'{name}: missing {key}')
-        if row.get('entrypoint') != 'AGENTS.md':
-            errors.append(f'{name}: missing conventional root entrypoint')
+        if row.get('entrypoint') not in ('AGENTS.md', 'README.md'):
+            errors.append(f'{name}: unsupported root entrypoint (AGENTS.md or README.md)')
         for key in ('required_read', 'current_state'):
             values = row.get(key, [])
             if not isinstance(values, list) or any(not safe_path(p) for p in values):
@@ -201,10 +201,11 @@ def render_index(data):
              '| Repository entry | Owns | Current source locations |', '|---|---|---|']
     def link(repo, path, label=None):
         kind = 'tree' if path.endswith('/') else 'blob'
-        return f'[{label or path}](https://github.com/gm5206663-bit/{repo}/{kind}/main/{path})'
+        from urllib.parse import quote
+        return f'[{label or path}](https://github.com/gm5206663-bit/{repo}/{kind}/main/{quote(path, safe="/")})'
     for row in data['repositories']:
         sources = ' · '.join(link(row['name'], p) for p in row['current_state']) or 'No narrative state'
-        lines.append(f"| {link(row['name'], 'AGENTS.md', row['name'])} | {row['purpose']} | {sources} |")
+        lines.append(f"| {link(row['name'], row['entrypoint'], row['name'])} | {row['purpose']} | {sources} |")
     lines += ['', '## Explicit serial routes', '',
               'Other serials: use the kit cockpit and their local instructions. A route is not permission.', '',
               '| Project | Read next | State source | Boundary |', '|---|---|---|---|']
@@ -276,9 +277,9 @@ def check(root=ROOT, account_root=None):
                 target = within(base, rel)
                 if target is None or not target.exists():
                     errors.append(f'{name}: missing/unsafe registered path {rel}')
-            entry = base / 'AGENTS.md'
-            if entry.is_file():
-                if START_URL not in entry.read_text(encoding='utf-8'):
+            entry = within(base, row.get('entrypoint'))
+            if entry is not None and entry.is_file():
+                if row['entrypoint'] == 'AGENTS.md' and START_URL not in entry.read_text(encoding='utf-8'):
                     errors.append(f'{name}: entrypoint does not link the canonical start')
                 errors += markdown_links(entry, base, account_root, names)
         for project in registry.get('projects', []):

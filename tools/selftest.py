@@ -19,7 +19,11 @@ class DeskTests(unittest.TestCase):
         (self.root / 'reports').mkdir()
         self.write('repos.txt', '# THE ACCOUNT — 2 repositories\nalpha\nbeta\n')
         self.write('README.md', '# Desk\nTwo repositories\n[records](reports/README.md)')
-        self.write('docs/index.html', '<p>A two-repository account</p>')
+        self.directory = ('<!-- repository-directory -->'
+                          '<a href="https://github.com/gm5206663-bit/alpha">alpha</a>'
+                          '<a href="https://github.com/gm5206663-bit/beta">beta</a>'
+                          '<!-- /repository-directory -->')
+        self.write('docs/index.html', '<p>A two-repository account</p>' + self.directory)
         self.write('reports/README.md', '# Records\n')
 
     def write(self, path, text):
@@ -27,6 +31,26 @@ class DeskTests(unittest.TestCase):
 
     def test_clean(self):
         self.assertEqual(checker.check(self.root), [])
+
+    def test_missing_directory(self):
+        self.write('docs/index.html', '<p>Two repositories</p>')
+        self.assertTrue(checker.check(self.root))
+
+    def test_missing_directory_member(self):
+        self.write('docs/index.html', '<p>Two repositories</p>' + self.directory.replace(
+            '<a href="https://github.com/gm5206663-bit/beta">beta</a>', ''))
+        self.assertTrue(checker.check(self.root))
+
+    def test_duplicate_directory_member(self):
+        self.write('docs/index.html', '<p>Two repositories</p>' + self.directory.replace(
+            '<!-- /repository-directory -->',
+            '<a href="https://github.com/gm5206663-bit/alpha">again</a><!-- /repository-directory -->'))
+        self.assertTrue(checker.check(self.root))
+
+    def test_unmapped_directory_member(self):
+        self.write('docs/index.html', '<p>Two repositories</p>' + self.directory.replace(
+            '/beta"', '/gamma"'))
+        self.assertTrue(checker.check(self.root))
 
     def test_stale_page(self):
         self.write('docs/index.html', '<b>twelve</b> repositories')

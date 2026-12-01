@@ -11,7 +11,7 @@ stated revision; do not pretend the missing context was read.
 
 1. Read the user's actual task. Name the deliverable and the target project.
    If a story target is missing, do not choose one under a general cleanup request.
-2. Read the destination repository's `AGENTS.md` and relevant nested instructions.
+2. Follow the destination repository's explicit entrypoint in [the registry index](REPOSITORIES.md): normally `AGENTS.md`, or its existing `README.md` where registered. Read any applicable local/nested instructions; a README route does not invent agent rules or authorize project edits.
    Preserve the local contract. Read amendments, not just the first screen.
 3. Use [task routes](TASK-ROUTES.md) and [the registry](registry.json) to find
    required reading, current-state owners and check commands. The registry stores

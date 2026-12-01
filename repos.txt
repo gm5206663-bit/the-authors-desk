@@ -1,4 +1,4 @@
-# THE ACCOUNT — 13 repositories, one home (2026-10-13)
+# THE ACCOUNT — 16 repositories, one home (public inventory checked 2026-12-01)
 # THE HOME — every Soul Land project (24 serials, 16 gated books):
 soul-land-universal-kit
 # the control room — this repository:
@@ -18,3 +18,11 @@ supergirl-adrian-vale
 mcu_eternal_fanfic
 stark_heir
 pokemon-adaptation
+
+# The Twin — Dragon Ball Z manuscript, research and workshop continuity:
+dbz-twin
+# Naagin 7 — partial recovered rebuild; read the root recovery notice first:
+naagin-7-the-shesh-naag
+
+# Against the Gods / Jiang Yuan — existing project; added as a navigation-only route:
+against-the-gods

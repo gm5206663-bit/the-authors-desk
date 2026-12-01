@@ -27,6 +27,26 @@ class ContractTests(unittest.TestCase):
     def test_clean_registry(self):
         self.assertEqual(self.errors(), [])
 
+    def test_readme_entrypoint_is_rendered(self):
+        row = self.registry['repositories'][0]
+        row['entrypoint'] = 'README.md'
+        self.assertEqual(self.errors(), [])
+        expected = f"/{row['name']}/blob/main/README.md"
+        self.assertIn(expected, ac.render_index(self.registry))
+
+    def test_spaces_in_source_url_are_encoded(self):
+        self.registry['repositories'][0]['current_state'] = ['The Twin/README.md']
+        self.assertIn('/The%20Twin/README.md)', ac.render_index(self.registry))
+        self.assertNotIn('/main/The Twin/README.md)', ac.render_index(self.registry))
+
+    def test_unsupported_entrypoint_rejected(self):
+        self.registry['repositories'][0]['entrypoint'] = 'missing.md'
+        self.assertTrue(self.errors())
+
+    def test_missing_entrypoint_rejected(self):
+        self.registry['repositories'][0].pop('entrypoint')
+        self.assertTrue(self.errors())
+
     def test_missing_repository(self):
         self.registry['repositories'].pop()
         self.assertTrue(self.errors())
